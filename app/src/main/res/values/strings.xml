@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">Kris Kringle</string>
+
+    <!-- Navigation -->
+    <string name="nav_draw">Draw</string>
+    <string name="nav_friends">Friends</string>
+    <string name="nav_history">History</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_add">Add</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_share">Share</string>
+    <string name="action_done">Done</string>
+    <string name="action_undo">Undo</string>
+
+    <!-- Draw Screen -->
+    <string name="draw_hero_eyebrow">Secret Gift Exchange</string>
+    <string name="draw_hero_title">Kris Kringle</string>
+    <string name="draw_hero_subtitle_empty">Add at least two friends to begin drawing non-repeating pairs.</string>
+    <string name="draw_round_label">Round %1$d</string>
+    <string name="draw_progress_summary">%1$d of %2$d unwrapped</string>
+    <string name="draw_unique_counter">%1$d unique pairs recorded</string>
+    <string name="draw_btn_draw_next">Draw Next Pair</string>
+    <string name="draw_btn_unwrap">Tap to Unwrap</string>
+    <string name="draw_btn_hide_next">Hide &amp; Next Friend</string>
+    <string name="draw_btn_new_round">Start New Round</string>
+    <string name="draw_btn_add_friends">Add Friends</string>
+    <string name="draw_btn_reset_history">Reset Pair History</string>
+    <string name="draw_privacy_pass_phone">Pass Phone</string>
+    <string name="draw_anonymous_mode">Anonymous Names</string>
+    <string name="draw_avoid_reverse">No Mutual Pairs</string>
+    <string name="draw_pick_giver_title">Or select who is drawing</string>
+    <string name="draw_pass_prompt">Pass the phone to</string>
+    <string name="draw_pass_subprompt">Make sure nobody else is peeking, then tap to unwrap your secret match.</string>
+    <string name="draw_your_match_label">You are buying a gift for</string>
+    <string name="draw_anonymous_badge">Secret Alias • Tap to peek name</string>
+    <string name="draw_real_name_badge">Real Name Visible • Tap to hide</string>
+    <string name="draw_wishlist_title">Wishlist &amp; Gift Hints</string>
+    <string name="draw_wishlist_empty">No gift hints shared yet — surprise them with something thoughtful!</string>
+    <string name="draw_exhausted_title">All Unique Pairs Used!</string>
+    <string name="draw_exhausted_body">Every possible non-repeating pairing for this group has already been drawn. Reset pair history to begin a fresh cycle while keeping all names and wishlists.</string>
+    <string name="draw_round_complete_title">Everyone Has a Match!</string>
+    <string name="draw_round_complete_body">Round %1$d is complete. All pairs are saved locally so they will never repeat in future rounds.</string>
+    <string name="draw_spinning_label">Shuffling names…</string>
+    <string name="draw_pair_label">Secret Pair</string>
+    <string name="draw_giver_label">From</string>
+    <string name="draw_receiver_label">For</string>
+    <string name="draw_hint_tap_reveal">Tap card to reveal real name</string>
+
+    <!-- Friends Screen -->
+    <string name="friends_title">Friends &amp; Wishlists</string>
+    <string name="friends_subtitle">Saved privately on this device</string>
+    <string name="friends_count">%1$d saved</string>
+    <string name="friends_name_label">Friend\'s name</string>
+    <string name="friends_name_placeholder">e.g., Clara, Maya, Liam…</string>
+    <string name="friends_wishlist_label">Wishlist / gift hints (optional)</string>
+    <string name="friends_wishlist_placeholder">e.g., Wool scarf, matcha set, sci-fi book</string>
+    <string name="friends_add_button">Add Friend</string>
+    <string name="friends_error_empty">Please enter a name.</string>
+    <string name="friends_error_duplicate">That name is already on your list.</string>
+    <string name="friends_empty_title">Your Gift List Is Empty</string>
+    <string name="friends_empty_body">Add at least 2 friends with optional gift hints so everyone gets a thoughtful, non-repeating match.</string>
+    <string name="friends_edit_dialog_title">Edit Friend</string>
+    <string name="friends_clear_dialog_title">Clear All Friends?</string>
+    <string name="friends_clear_dialog_body">This removes all saved names and wishlists from this device. Past round history will stay safe unless cleared separately.</string>
+    <string name="friends_alias_hidden">Alias hidden</string>
+    <string name="friends_wishlist_saved">Gift hint saved</string>
+    <string name="friends_no_wishlist">No gift hints yet</string>
+    <string name="friends_deleted_snackbar">Removed %1$s</string>
+    <string name="friends_hide_details">Surprise Privacy</string>
+
+    <!-- History Screen -->
+    <string name="history_title">Past Rounds</string>
+    <string name="history_subtitle">Prevents repeating any past pairing</string>
+    <string name="history_empty_title">No Rounds Drawn Yet</string>
+    <string name="history_empty_body">Every drawn pair is saved here locally so your group never draws the same person twice.</string>
+    <string name="history_clear_dialog_title">Reset Pair History?</string>
+    <string name="history_clear_dialog_body">This clears all past rounds so pairs can be freshly matched again. Your saved friends and wishlists will not be deleted.</string>
+    <string name="history_round_header">Round %1$d</string>
+    <string name="history_round_meta">%1$d pairs • %2$s</string>
+    <string name="history_round_active">Active</string>
+    <string name="history_round_complete">Complete</string>
+    <string name="history_reveal_round">Reveal names</string>
+    <string name="history_hide_round">Hide names</string>
+    <string name="history_coverage_title">Unique Pair Tracker</string>
+    <string name="history_coverage_detail">%1$d of %2$d possible pairs used</string>
+    <string name="history_anonymous_hint">Anonymous Mode is active. Tap any eye icon to peek privately.</string>
+    <string name="history_share_chooser">Share Kris Kringle Round</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_holiday_banner">Festive pine branches, ornaments, and glowing candles banner</string>
+    <string name="cd_mystery_gift">Wrapped crimson and gold holiday gift box</string>
+    <string name="cd_empty_friends">Stack of cream and cranberry holiday gift tags</string>
+    <string name="cd_empty_history">Holiday keepsake journal tied with crimson ribbon</string>
+    <string name="cd_edit_friend">Edit friend</string>
+    <string name="cd_delete_friend">Delete friend</string>
+    <string name="cd_toggle_visibility">Toggle name visibility</string>
+    <string name="cd_clear_all">Clear all</string>
+    <string name="cd_share_round">Share round pairings</string>
+    <string name="cd_expand_round">Expand or collapse round</string>
+    <string name="cd_wishlist_icon">Wishlist gift hints</string>
+    <string name="cd_privacy_shield">Anonymous surprise mode</string>
+</resources>
