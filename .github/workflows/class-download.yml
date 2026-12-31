@@ -1,0 +1,53 @@
+name: Kris Kringle Android download
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/class-download.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare Android build
+        run: |
+          sdkmanager "platforms;android-37" "build-tools;37.0.0"
+          cp .env.example .env
+          keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Android Debug,O=Android,C=US"
+      - name: Build and verify test APK
+        run: |
+          bash gradlew :app:assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk Kris-Kringle.apk
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify Kris-Kringle.apk
+          sha256sum Kris-Kringle.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kris-Kringle
+          path: |
+            Kris-Kringle.apk
+            SHA256SUMS.txt
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kris-Kringle
+      - name: Publish Android test download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "class-test-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --target "$GITHUB_SHA" --prerelease --title "Kris Kringle · Android test $GITHUB_RUN_NUMBER" --notes "Tap Kris-Kringle.apk under Assets on Android 7 or later. Fresh installs only. Each test build uses a temporary signing key. Keep existing installations with saved draws intact." Kris-Kringle.apk SHA256SUMS.txt
