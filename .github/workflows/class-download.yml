@@ -20,14 +20,14 @@ jobs:
           java-version: '17'
       - name: Prepare Android build
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0"
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
           cp .env.example .env
           keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Android Debug,O=Android,C=US"
       - name: Build and verify test APK
         run: |
-          bash gradlew :app:assembleDebug --no-daemon
+          bash gradlew :app:assembleDebug --no-daemon --no-configuration-cache
           cp app/build/outputs/apk/debug/app-debug.apk Kris-Kringle.apk
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify Kris-Kringle.apk
+          "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify Kris-Kringle.apk
           sha256sum Kris-Kringle.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
